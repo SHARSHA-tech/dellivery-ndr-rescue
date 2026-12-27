@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [records, setRecords] = useState([]);
@@ -41,7 +42,7 @@ useEffect(() => {
   const checkSessionStatus = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/agent/session/${sessionId}`
+        `${API_BASE_URL}/api/agent/session/${sessionId}`
       );
 
       if (!response.ok) return;
@@ -82,7 +83,7 @@ useEffect(() => {
 }, [sessionId]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/ndr?limit=2000")
+    fetch(`${API_BASE_URL}/api/ndr?limit=2000`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch summary");
@@ -115,7 +116,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/operations/handoffs"
+       `${API_BASE_URL}/api/operations/handoffs`
       );
 
       if (!response.ok) {
@@ -155,8 +156,7 @@ if (search) {
   params.set("search", search);
 }
 
-const url = `http://localhost:5000/api/ndr?${params.toString()}`;
-
+const url = `${API_BASE_URL}/api/ndr?${params.toString()}`;
     fetch(url)
       .then((response) => {
         if (!response.ok) {
@@ -194,9 +194,8 @@ setLoading(false);
       console.log("Selected shipment:", selectedShipment);
 console.log("Selected AWB:", selectedShipment?.awb);
       const response = await fetch(
-        "http://localhost:5000/api/agent/message",
-        {
-          method: "POST",
+  `${API_BASE_URL}/api/agent/message`,
+  { method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
@@ -234,11 +233,11 @@ console.log("Selected AWB:", selectedShipment?.awb);
   const handleResolveHandoff = async (sessionId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/operations/handoffs/${encodeURIComponent(sessionId)}/resolve`,
-        {
-          method: "PATCH",
-        }
-      );
+  `${API_BASE_URL}/api/operations/handoffs/${encodeURIComponent(sessionId)}/resolve`,
+  {
+    method: "PATCH",
+  }
+);
 
       const data = await response.json();
 
