@@ -117,9 +117,19 @@ Frontend runs at:
 
 ### 4. Environment Configuration
 
-Configure the required environment variables in the server `.env` file for MongoDB and the TMS sandbox.
+The backend requires environment variables for MongoDB and the Dellivery mock TMS API.
 
-Do not commit API keys, passwords, or other secrets.
+1. Open the server folder.
+2. Copy `.env.example` and rename the copy to `.env`.
+3. Open `.env` and enter your own credentials.
+
+Required variables:
+- PORT
+- MONGODB_URI
+- TMS_BASE_URL
+- TMS_API_KEY
+
+Never upload your actual `.env` file or share your credentials publicly.
 
 ## Main API Endpoints
 
@@ -161,6 +171,39 @@ Shipment: `DLVF98D100012`
 ## Important Note
 
 This project implements a WhatsApp-style web chat prototype. It is not a live WhatsApp Business API integration.
+
+## Login and Test Access
+
+Authentication and user login are not implemented in this prototype.
+
+No username or password is required. Open the application to access the NDR dashboard and customer chat.
+
+## Feature Status
+
+### Implemented
+- NDR shipment dashboard, search, filtering, and pagination.
+- Customer chat in English, Hindi, Hinglish, and Tamil.
+- Delivery reattempt scheduling.
+- Address correction.
+- COD-to-prepaid payment assistance.
+- RTO confirmation and customer opt-out.
+- Human-agent handoff and operations resolution.
+- Mock TMS shipment updates.
+
+### Prototype Limitations
+- Uses a WhatsApp-style web chat, not live WhatsApp.
+- Conversational logic uses predefined rules and response flows, not a production AI language model.
+- Production NDR webhook automation is not implemented.
+
+## AI Usage Log
+
+AI assistance was used during development for:
+- Understanding project requirements and planning the architecture.
+- Assistance with React, Node.js, Express, and MongoDB implementation.
+- Debugging application and deployment issues.
+- Reviewing and improving project documentation.
+
+The deployed conversational workflow uses application-defined intent detection and response logic. It does not currently call an external generative AI model at runtime.
 
 ## Future Improvements
 
